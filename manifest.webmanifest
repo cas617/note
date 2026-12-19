@@ -1,0 +1,46 @@
+{
+  "name": "NoteZen",
+  "short_name": "NoteZen",
+  "description": "Simple record anything in life — tasks, calendar, focus timer, analytics, and AI study tutor.",
+  "start_url": "/note/",
+  "scope": "/note/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "/note/assets/icon/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/note/assets/icon/logo_foreground.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Task",
+      "short_name": "Task",
+      "url": "/note/?action=add_task",
+      "icons": [{ "src": "/note/assets/icon/icon.png", "sizes": "512x512" }]
+    },
+    {
+      "name": "Focus Timer",
+      "short_name": "Timer",
+      "url": "/note/?action=start_focus",
+      "icons": [{ "src": "/note/assets/icon/icon.png", "sizes": "512x512" }]
+    },
+    {
+      "name": "Search",
+      "short_name": "Search",
+      "url": "/note/?action=search",
+      "icons": [{ "src": "/note/assets/icon/icon.png", "sizes": "512x512" }]
+    }
+  ]
+}

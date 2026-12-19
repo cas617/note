@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark" data-glass="on">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="NoteZen — Simple record anything in life" />
+    <link rel="icon" type="image/png" href="/note/assets/icon/icon.png" />
+    <link rel="apple-touch-icon" href="/note/assets/icon/icon.png" />
+    <link rel="manifest" href="/note/manifest.webmanifest" />
+    <title>NoteZen</title>
+    <style>
+      /* Monochrome Editorial Frosted Glass boot splash (DEV-009: zero purple/blue gradient) */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #000000;
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+          "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+      }
+      html[data-theme="light"],
+      html[data-theme="light"] body {
+        background-color: #f2f3f7;
+        color: #0f131a;
+      }
+      #nz-boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: linear-gradient(180deg, #0a0a0a 0%, #050505 55%, #000000 100%);
+        transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      html[data-theme="light"] #nz-boot-splash {
+        background: linear-gradient(180deg, #f5f7fb 0%, #edf1f8 55%, #e4e9f3 100%);
+      }
+      #nz-boot-splash[data-hidden="true"] {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #nz-boot-splash .nz-splash-mark {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(24, 24, 26, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+        animation: nz-splash-pulse 1.5s ease-in-out infinite;
+      }
+      html[data-theme="light"] #nz-boot-splash .nz-splash-mark {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(15, 19, 26, 0.08);
+        box-shadow: 0 8px 24px rgba(15, 19, 26, 0.08);
+      }
+      @keyframes nz-splash-pulse {
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #nz-boot-splash,
+        #nz-boot-splash .nz-splash-mark {
+          animation: none;
+          transition: none;
+        }
+      }
+    </style>
+    <script>
+      window.removeSplashFromWeb = function () {
+        var el = document.getElementById("nz-boot-splash");
+        if (!el) return;
+        el.setAttribute("data-hidden", "true");
+        setTimeout(function () {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, 200);
+      };
+    </script>
+    <script type="module" crossorigin src="/note/assets/index-BSKXWAxA.js"></script>
+    <link rel="modulepreload" crossorigin href="/note/assets/vendor-react-BQIg8_Yj.js">
+    <link rel="modulepreload" crossorigin href="/note/assets/vendor-markdown-q1QjYEIr.js">
+    <link rel="modulepreload" crossorigin href="/note/assets/vendor-radix-DnKmjrsn.js">
+    <link rel="modulepreload" crossorigin href="/note/assets/vendor-dexie-fmn9u8Nf.js">
+    <link rel="modulepreload" crossorigin href="/note/assets/vendor-icons-CxMpuRHY.js">
+    <link rel="modulepreload" crossorigin href="/note/assets/vendor-recharts-DPqw-axY.js">
+    <link rel="stylesheet" crossorigin href="/note/assets/vendor-markdown-CWnJTUCZ.css">
+    <link rel="stylesheet" crossorigin href="/note/assets/index-DzGWuQIv.css">
+  </head>
+  <body>
+    <div id="nz-boot-splash" aria-hidden="true">
+      <div class="nz-splash-mark">
+        <img src="/note/assets/icon/icon.png" alt="" width="34" height="34" />
+      </div>
+    </div>
+    <div id="root"></div>
+  </body>
+</html>
